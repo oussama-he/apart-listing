@@ -103,7 +103,16 @@ function closeOnBackdrop(event) {
             </div>
             <div class="listing-card__body">
               <div class="listing-card__topline">
-                <h2>{{ listing.title }}</h2>
+                <h2>
+                  <a
+                    v-if="listing.url"
+                    class="listing-card__title-link"
+                    :href="listing.url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >{{ listing.title }}</a>
+                  <span v-else>{{ listing.title }}</span>
+                </h2>
                 <span class="listing-card__date">{{ formatDate(listing.date) }}</span>
               </div>
               <p class="listing-card__price">{{ listing.price || 'Price not listed' }}</p>
